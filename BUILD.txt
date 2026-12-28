@@ -1,0 +1,31 @@
+Scope Audio RTX 0.1.2 für Wave Link
+Windows x64, Visual Studio mit C++ x64-Tools, Windows 10/11 SDK und .NET Framework 4.8.
+Aus dem Ordner mit build.ps1
+
+.\build.ps1 -Tests
+.\test-ui.ps1
+
+Optionaler Importtest mit der Original-ZIP
+.\test-setup.ps1 -Archive "D:\Downloads\2026-12-04_NVIDIA_AFX_SDK_Win_Core_v3.1.0.27_x64.zip"
+
+build\Einrichten.exe ist die eigenständige Anwendung. Zur Veröffentlichung wird
+sie in ScopeAudioRTX-Setup-0.1.2.exe umbenannt. Die NVIDIA-Software gehört nicht
+in das ausgelieferte Paket. src\sdk-files.txt enthält die 19 Prüfsummen und
+Längen der geprüften x64-Core-ZIP. Für andere Releases muss die Kompatibilität
+erneut geprüft und die Liste angepasst werden.
+
+build\Pruefen.exe "D:\NVIDIA\AFX310" lädt die vorhandenen NVIDIA-Laufzeitdateien
+und testet mit einem synthetischen Signal. Exitcode 0 meldet Erfolg, 1 eine
+fehlende Laufzeit, 2 einen Fehler beim Laden oder Ausführen einzelner Modelle.
+
+Die Unit- und Integrationstests verwenden einen isolierten Testhost. Die Tests
+für die Einrichtung benutzen die lokale Original-ZIP und einen Fake-HTTP-Handler.
+Sie benötigen etwa 4,5 GB freien Platz beim ersten Durchlauf. Die generierten
+Verzeichnisse build\TestSDK und build\SDK-Test dienen nur den Tests und sind
+von der Auslieferung auszuschließen. Die Prüfdaten für die simulierte Netzantwort
+haben keine Audiofunktion. Der reguläre Assistent enthält keinen Testserver.
+
+https://docs.nvidia.com/maxine/afx/3.1.0/
+https://docs.nvidia.com/ngc/ngc-user-guide
+https://steinbergmedia.github.io/vst3_dev_portal/
+

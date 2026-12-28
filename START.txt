@@ -1,0 +1,132 @@
+SCOPE AUDIO RTX    /    Einrichtung 0.1.2    /    VST3 0.1.2 Beta
+Windows x64 · Wave Link 3 · RTX 4080 · 48 kHz
+
+DIE EINZELNE EXE REICHT
+
+ScopeAudioRTX-Setup-0.1.2.exe enthält das Plugin, den lokalen Prüfer und
+diese Anleitung. NVIDIA-Dateien sind separat erhältlich. Die Einrichtung
+normal starten. Windows kann Drag-and-drop blockieren, wenn das Fenster mit
+höheren Rechten als der Explorer läuft. Das Programm ist unsigniert.
+
+1    Automatisch einrichten
+
+„Automatisch laden“ holt das SDK und die Modelle direkt von NVIDIA.
+Bereits eingerichtete Dateien werden erkannt. Wenn die Modelle bereits
+vorhanden sind, starte „Effekte testen“. Die Einrichtung benötigt dafür
+keinen Schlüssel und keine Mikrofonaufnahme. Nach einem erfolgreichen
+Test erscheint „VST3 installieren“ oder „VST3 aktualisieren“.
+
+Optional kannst du eine passende NVIDIA-ZIP ins Fenster ziehen oder unter
+„Optionen“ eine ZIP bzw. einen entpackten SDK-Ordner auswählen.
+
+Benötigt wird „Windows Audio Effects SDK“, 3.1.0_x86_64, Build 3.1.0.27.
+Die ZIP für Windows on Arm (woa) passt nicht. Die 19 Dateien des importierten
+SDK werden beim Entpacken mit der Prüfliste dieser Version abgeglichen.
+Die ursprüngliche ZIP bleibt erhalten. Der Standardordner ist
+%LOCALAPPDATA%\Scope Audio\RTX\AFX-3.1.0.27-x64
+Die KI-Modelle werden separat geladen. Das SDK allein filtert noch keinen Ton.
+
+2    NVIDIA-Zugang und automatischer Download
+
+„NVIDIA verbinden“ öffnet einen Dialog. Über dessen Schaltfläche geht
+es im Standardbrowser zur Anmeldung bei NVIDIA und zur Schlüsselverwaltung.
+https://org.ngc.nvidia.com/setup/personal-keys
+
+Bei NVIDIA „Generate Personal Key“ wählen und „NGC Catalog“ für Downloads
+freigeben. Wird die SDK-Freischaltung verlangt, den Zugang zum NVIDIA
+Developer Program auf der Katalogseite prüfen. Der Browser-Login allein
+gibt der Anwendung keinen Zugriff. Den persönlichen Schlüssel mit dem
+Präfix nvapi- ausschließlich im dafür vorgesehenen lokalen Eingabefeld
+einfügen. Kontopasswort und Schlüssel gehören nicht in einen Chat.
+
+„Schlüssel übernehmen“ bestätigt die lokale Eingabe. Erst eine erfolgreiche
+Anfrage an NVIDIA bestätigt den Zugriff. „Automatisch laden“ verwendet den
+gewählten SDK-Ordner oder lädt die
+passende x64-ZIP aus NGC. Der Assistent lädt die Ada-Modelle, die
+zugehörigen dynamischen Bibliotheken und Lizenzdateien und prüft die
+Prüfsummen aus dem NVIDIA-Katalog. Anschließend folgt ein lokaler API-Test
+mit einem künstlichen Signal. Es findet keine Mikrofonaufnahme statt.
+
+Ein erneuter Durchlauf überspringt Dateien, deren Prüfsumme passt. Abweichende
+Dateien werden nicht automatisch ersetzt. Das Programm hat keinen Dienst
+und benötigt keinen installierten NVIDIA-Broadcast-Client. Der Installer
+verwendet für Netzwerkanfragen HTTPS. Der persönliche Schlüssel geht nur an
+api.ngc.nvidia.com. Modell-Downloads über signierte Links bekommen ihn nicht.
+
+Standardmäßig gilt der eingegebene Schlüssel für das geöffnete Fenster.
+Auf Wunsch speichert Windows ihn mit DPAPI für dieses Windows-Konto
+verschlüsselt. „NGC-Zugang ändern“ und „Zugang löschen“ entfernen den
+lokalen Eintrag. Den Schlüssel selbst kannst du bei NVIDIA widerrufen.
+Eine separat gesetzte Umgebungsvariable NGC_CLI_API_KEY bleibt unberührt.
+Die Einrichtung nutzt diese beim nächsten Start, wenn kein Schlüssel
+gespeichert ist. Der Benutzerpfad und die Optionen liegen in
+HKCU\Software\Scope Audio\RTX. Das VST3-Plugin liest nur den SDK-Pfad.
+
+3    Versionsprüfung
+
+„NVIDIA-Updates“ im Einrichter vergleicht die x64-SDK-Version und die drei
+Ada-Modellversionen mit der unterstützten Reihe 3.1.0. Die optionale
+automatische Prüfung läuft beim Öffnen der Einrichtung, wenn ein Zugang
+verfügbar ist. Updates werden gemeldet. Neue, ungeprüfte SDK-Versionen
+werden nicht automatisch installiert. Diese Prüfung betrifft nur NVIDIA-Dateien.
+
+Im Plugin vergleicht „Auf Updates prüfen“ die installierte Version per
+HTTPS mit dem aktuellen öffentlichen GitHub-Release. Dafür ist kein
+Schlüssel erforderlich. Nur ein Klick löst die Abfrage an api.github.com
+aus. Weder Audiodaten noch Kontoschlüssel werden übertragen. Bei einer
+neuen Version öffnet „Release auf GitHub öffnen“ die Downloadseite im
+Standardbrowser. Es erfolgt keine automatische Installation.
+
+4    In Wave Link verwenden
+
+Nach erfolgreichem Modelltest Wave Link vollständig beenden. Im Assistenten
+„VST3 installieren“ wählen und gegebenenfalls das Kopieren durch den Explorer
+bestätigen. Für die bekannte Version aus dem Einrichter 0.1.1 lautet die
+Schaltfläche „VST3 aktualisieren“. Beim Austausch die Rückfrage des Explorers
+bestätigen. Die Einrichtung sichert die bekannte vorherige Plugin-Datei in
+%LOCALAPPDATA%\Scope Audio\RTX\Backup-0.1.0. Unbekannte Dateien werden
+nicht automatisch ersetzt.
+
+Schließe den Einrichter nach dem Kopieren. Das Plugin braucht nur den
+laufenden VST3-Host, das lokale SDK, die Modelle und den Grafiktreiber.
+Es gibt keinen dauerhaft laufenden Einrichter oder Update-Dienst.
+In Wave Link am XLR Dock „Effekt hinzufügen“ und „Scope Audio RTX“ wählen.
+Den Mikrofonkanal dem gewünschten Mix zuweisen. Für den Vergleich andere
+Geräuschfilter wie Voice Focus und Elgato Noise Removal ausschalten.
+
+„Geräuschunterdrückung“ und „Raumechoentfernung“ funktionieren einzeln oder
+gemeinsam. Studio Voice pausiert beide und hat die Profile Default, Bright,
+Full und Warm. Bypass lässt das Originalsignal durch. Auch bei fehlenden
+Modellen, beim Laden und bei Überlastung kann Originalton durchgehen.
+Das Plugin ist für Sprache bei 48 kHz ausgelegt. Bei Stereo verarbeitet die
+KI die gemittelte Stimme als Mono. Puffer und Modell erhöhen die Latenz.
+
+HILFE
+
+Falls der automatische SDK-Download fehlschlägt, im Katalog die passende
+Version wählen und die heruntergeladene ZIP ins Fenster ziehen.
+https://catalog.ngc.nvidia.com/orgs/nvidia/maxine/resources/maxine_windows_audio_effects_sdk
+
+Bei HTTP 401 oder 403 den persönlichen Schlüssel, die NGC-Catalog-
+Berechtigung, die Organisation und den Zugang zum SDK prüfen. Bei
+HTTP 429 später wiederholen. Alternativ die Modelle manuell über NVIDIA
+NGC oder das offizielle, im SDK mitgelieferte Skript beziehen. Für Ada
+und 48 kHz sind denoiser-48k, dereverb-48k und studio_voice_low_latency-48k
+einschließlich der Profilmodelle erforderlich. NVIDIA-Anleitung
+https://docs.nvidia.com/maxine/afx/3.1.0/WindowsAFXSDK/InstallTheAFXSDK.html
+
+Ist das Kopieren unter Windows blockiert, nach dem Installationsversuch den
+Ordner %LOCALAPPDATA%\Scope Audio\RTX\Setup-0.1.2\ScopeAudioRTX.vst3 mit
+dem Explorer nach C:\Program Files\Common Files\VST3 kopieren.
+Zum Entfernen Wave Link schließen und nur den Ordner ScopeAudioRTX.vst3 aus
+dem VST3-Verzeichnis entfernen. Das SDK kann noch von anderen Apps genutzt
+werden. Schlüssel und lokale Einstellungen bei Bedarf separat entfernen.
+
+TESTSTAND
+
+Der Diagnosetest mit künstlichem Signal lief auf einer RTX 4080 mit
+dem NVIDIA-SDK 3.1.0.27 für alle Effekte und vier Studio-Voice-Profile.
+Der Testhost prüft das Plugin zusätzlich mit einer simulierten Bibliothek.
+Die Klangqualität wird dabei nicht bewertet. Die neue Version benötigt
+noch einen Praxistest in Wave Link. Dieses Projekt ist unabhängig von
+NVIDIA, Elgato und Steinberg.
